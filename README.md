@@ -1,8 +1,15 @@
-# A/B Test and Experiment Analysis — Landing Page Redesign
+# A/B Test and Experiment Analysis
 
-**Python | SQL | A/B Testing | Statistical Hypothesis Testing | Product Analytics**
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)
+![Statistics](https://img.shields.io/badge/Statistics-A%2FB%20Testing-142D4E)
+
+**Product Analytics | Experimentation | Statistical Inference | Business Decision-Making**
 
 An end-to-end product analytics project evaluating whether a redesigned landing page improves user conversion performance and whether the available evidence supports a product rollout decision.
+
+**Quick links:** [Key results](#key-results) · [Visualizations](#5-results-and-visualizations) · [Decision memo](docs/08_product_manager_decision_memo.md) · [Reproducibility](#10-reproducibility)
 
 ## Executive Summary
 
@@ -67,8 +74,6 @@ this Git repository. The Kaggle listing does not provide
 an original data-collection description, so the underlying
 experiment provenance and original assignment integrity
 cannot be independently verified from the listing alone.
-
-The project uses a public Kaggle landing-page A/B testing dataset.
 
 The source data includes:
 
@@ -232,8 +237,6 @@ Read the [Product Manager Decision Memo](docs/08_product_manager_decision_memo.m
 
 ```text
 ab-test-experiment-analysis/
-├── data/
-│   └── processed/
 ├── docs/
 │   ├── experiment_design.md
 │   ├── data_quality_report.md
@@ -260,7 +263,7 @@ ab-test-experiment-analysis/
 └── README.md
 ```
 
-The repository also contains supporting folders. Dataset availability and reproducibility instructions are subject to final Phase 09 verification.
+The tree shows tracked project files. The local `data/` and `data/processed/` directories are used for datasets that are not distributed with the repository.
 
 ## 10. Reproducibility
 
@@ -270,7 +273,32 @@ The project includes Python notebooks, SQL analysis, supporting documentation, a
 
 Reproducing the complete analysis requires the appropriate source dataset, the documented cleaning process, and the required Python dependencies.
 
-**Reproducibility status:** Final dependency, dataset-distribution, and execution-order verification is part of Phase 09. Full end-to-end reproducibility is not yet independently confirmed.
+### Local setup (Windows PowerShell)
+
+```powershell
+git clone https://github.com/kunalsadhudata/ab-test-experiment-analysis.git
+cd ab-test-experiment-analysis
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+New-Item -ItemType Directory -Force data, data/processed
+```
+
+Download the source CSV using the dataset link above and place it at `data/ab_data.csv`.
+
+### Suggested execution order
+
+| Order | Artifact | Purpose |
+|---|---|---|
+| 1 | [02 — First look](notebooks/02_data_first_look.ipynb) | Inspect source data |
+| 2 | [03 — Cleaning](notebooks/03_data_cleaning_validation.ipynb) | Construct provisional user-level data |
+| 3 | [04 — SQL analysis](sql/04_experiment_sql_analysis.sql) | Review group summaries and validation; requires a configured database and loaded data |
+| 4 | [05 — Statistical analysis](notebooks/05_core_statistical_analysis.ipynb) | Estimate conversion effect |
+| 5 | [06 — Power and MDE](notebooks/06_power_mde_business_impact.ipynb) | Evaluate practical significance |
+| 6 | [07 — Robustness](notebooks/07_robustness_decision_framework.ipynb) | Compare sensitivity analyses |
+| 7 | [08 — Visualizations](notebooks/08_visualizations_decision_memo.ipynb) | Produce decision-support figures |
+
+**Reproducibility status:** These are suggested setup and execution instructions, not a verified fresh-environment run. Database configuration, notebook paths, and dependency installation may require local adjustments. Full end-to-end reproducibility is not yet independently confirmed.
 
 ## 11. Project Limitations
 
@@ -298,3 +326,7 @@ A responsible recommendation must also consider statistical uncertainty, meaning
 **Project Type:** Independent educational data analytics portfolio project
 
 **Focus Areas:** Product Analytics, A/B Testing, Experimentation, Statistical Inference, Business Decision-Making
+
+## Author
+
+**Kunal Sadhu** · [GitHub](https://github.com/kunalsadhudata)
